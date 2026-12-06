@@ -1,10 +1,11 @@
 <!doctype html>
 <html lang="bg">
 <meta charset="utf-8">
-<title>Ани и Христо 2027</title>
+<title>Сватба Ани и Христо</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@400;500;600&display=swap&subset=cyrillic">
@@ -134,6 +135,10 @@ section.block > .wrap{display:grid;gap:22px}
 .inv .when span:last-child{text-align:left;border-block:1px solid var(--line);padding:6px 0}
 .inv .when b{font-family:var(--f-display);font-weight:500;font-size:3.2rem;line-height:1;letter-spacing:0}
 .inv .fine{font-size:.92rem;color:var(--muted)}
+.pnote{font-family:var(--f-display);font-style:italic;font-size:1.2rem;line-height:1.35;color:var(--ink);background:var(--paper);border:1px solid var(--gold);padding:12px 18px;margin:6px 0;max-width:34ch}
+.guest{border:1px solid var(--line);padding:16px;display:grid;gap:14px;text-align:left;background:var(--card)}
+.faq .verse{font-family:var(--f-display);font-style:italic;font-size:1.25rem;line-height:1.5}
+.guest .gh{font-family:var(--f-display);font-size:1.35rem;color:var(--accent)}
 .adults{display:grid;gap:6px;justify-items:center;margin:8px 0 2px;padding:12px 20px;border-block:1px solid var(--gold)}
 .adults b{font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;font-weight:600;color:var(--accent)}
 .adults span{font-family:var(--f-display);font-style:italic;font-weight:500;font-size:1.3rem;line-height:1.3;max-width:30ch}
@@ -201,12 +206,21 @@ textarea{min-height:80px;resize:vertical}
 .q{display:grid;gap:10px}
 .q > span{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:500}
 .plus{border:1px dashed var(--line);padding:14px 16px;display:grid;gap:10px}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choice button{border:1px solid var(--line);background:var(--card);padding:16px 10px;cursor:pointer;font-family:var(--f-display);font-size:1.3rem;color:var(--ink)}
+.choice button[aria-pressed="true"].y{background:var(--ok);border-color:var(--ok);color:#fff}
+.choice button[aria-pressed="true"].n{background:var(--no);border-color:var(--no);color:#fff}
+.count{display:flex;align-items:center;gap:14px}
+.count button{width:44px;height:44px;border:1px solid var(--line);background:var(--card);font-size:1.4rem;cursor:pointer;color:var(--ink)}
+.count button:disabled{opacity:.3;cursor:default}
+.count output{font-family:var(--f-display);font-size:2rem;min-width:1.5em;text-align:center}
+.count small{color:var(--muted)}
 .plus .person{border:0;padding:0}
 .summary{display:grid;gap:8px;background:var(--paper);padding:18px;font-size:.92rem}
 .summary div{display:grid;grid-template-columns:120px 1fr;gap:10px}
 .summary dt{color:var(--muted)}
 .thanks{text-align:center;justify-items:center}
-.thanks .hand{font-family:var(--f-display);font-style:italic;font-size:2.6rem;line-height:1.1}
+.thanks .hand{font-family:var(--f-display);font-style:italic;font-size:clamp(1.8rem,5vw,2.5rem);line-height:1.15}
 .thanks .swans{width:110px;height:58px}
 #burst{position:absolute;inset:0;pointer-events:none}
 
@@ -274,8 +288,8 @@ footer span{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:v
 <div class="demo" role="note"><div class="wrap">
   <span><b>Прототип.</b> Отговорите още не се записват. Примерни покани:</span>
   <button type="button" data-demo="K7P3">K7P3 · двойка</button>
-  <button type="button" data-demo="L2M9">L2M9 · с +1</button>
-  <button type="button" data-demo="R5S8">R5S8 · семейство (наши деца)</button>
+  <button type="button" data-demo="L2M9">L2M9 · един гост</button>
+  <button type="button" data-demo="R5S8">R5S8 · семейство до 4</button>
 </div></div>
 
 <nav class="top"><div class="wrap">
@@ -288,6 +302,7 @@ footer span{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:v
   <figure class="frame arch"><div class="photo"><img src="4.jpg" alt="Ани и Христо в Тайланд" style="object-position:50% 45%" onerror="this.parentNode.classList.add('empty');this.remove()"><div class="ph"><span class="swans"><svg><use href="#swans2"/></svg></span>Основна снимка</div></div></figure>
   <div class="hero-text center">
     <span class="swans" aria-hidden="true"><svg viewBox="0 0 120 62"><use href="#swans2"/></svg></span>
+    <span class="eyebrow">Сватбено тържество</span>
     <span class="date">10 · 09 · 2027</span>
     <h1>Ани <i>&amp;</i> Христо</h1>
     <p class="msg">За нас ще е чест да бъдете част от следващата ни стъпка.</p>
@@ -303,24 +318,24 @@ footer span{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:v
 </header>
 
 <section class="block invite" id="invite"><div class="wrap center">
-  <span class="eyebrow">Покана и потвърждение</span>
+  <span class="eyebrow">Покана за сватба</span>
   <div class="inv-row">
   <figure class="frame side-photo"><div class="photo"><img src="3.jpg" alt="Ани и Христо" loading="lazy" onerror="this.parentNode.classList.add('empty');this.remove()"><div class="ph">Снимка</div></div></figure>
   <div class="inv">
     <span class="crn tl" aria-hidden="true"><svg viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="1"><path d="M2 40V12C2 6 6 2 12 2h28"/><path d="M8 34V15c0-4 3-7 7-7h19"/><circle cx="15" cy="15" r="2.2" fill="currentColor" stroke="none"/></svg></span><span class="crn tr" aria-hidden="true"><svg viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="1"><path d="M2 40V12C2 6 6 2 12 2h28"/><path d="M8 34V15c0-4 3-7 7-7h19"/><circle cx="15" cy="15" r="2.2" fill="currentColor" stroke="none"/></svg></span><span class="crn bl" aria-hidden="true"><svg viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="1"><path d="M2 40V12C2 6 6 2 12 2h28"/><path d="M8 34V15c0-4 3-7 7-7h19"/><circle cx="15" cy="15" r="2.2" fill="currentColor" stroke="none"/></svg></span><span class="crn br" aria-hidden="true"><svg viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="1"><path d="M2 40V12C2 6 6 2 12 2h28"/><path d="M8 34V15c0-4 3-7 7-7h19"/><circle cx="15" cy="15" r="2.2" fill="currentColor" stroke="none"/></svg></span>
     <span class="swans" aria-hidden="true"><svg viewBox="0 0 120 62"><use href="#swans2"/></svg></span>
-    <span class="to" id="inv-to">Скъпи приятели,</span>
+    <span class="to" id="inv-to">Скъпи близки и приятели,</span>
     <h2 class="names">Ани <i class="foil">&amp;</i> Христо</h2>
-    <p>имат удоволствието да ви поканят да споделите с тях празника на тяхната любов</p>
+    <p>ви каним да споделите с нас празника на нашата любов</p>
     <div class="when"><span>петък<br>септември</span><b class="foil">10</b><span>2027<br>17:00 ч.</span></div>
     <p>Ресторант „Лебед“, Панчарево</p>
     <div class="adults"><b>Вечер за възрастни</b><span>С много обич към малките ви, този път ще празнуваме само с големите.</span></div>
-    <p class="fine">Символичен ритуал над езерото, вечеря и танци до зори.<br>Моля, потвърдете присъствие до 9 август 2027 г.</p>
-    <a class="cta" href="#rsvp">Потвърдете присъствие</a>
+    <p class="pnote" id="inv-note" hidden></p>
+    <p class="fine">Символичен ритуал над езерото, вечеря и танци до късно през нощта.<br>Най-хубавият подарък за нас е вашето присъствие.<br>Моля, потвърдете присъствие до 9 юли 2027 г.</p>
   </div>
   </div>
   <div class="rsvp-wrap" id="rsvp">
-    <p class="lead">Отговорът може да се промени по всяко време до 9 август 2027.</p>
+    <p class="lead">Отговорът може да се промени по всяко време до 9 юли 2027.</p>
     <div class="card" id="card">
       <canvas id="burst" aria-hidden="true"></canvas>
       <div class="progress" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -336,7 +351,7 @@ footer span{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:v
     <figure class="frame"><div class="photo"><img src="5.jpg" alt="Запознанството" loading="lazy" style="object-position:50% 40%" onerror="this.parentNode.classList.add('empty');this.remove()"><div class="ph">Снимка</div></div><figcaption><small>Март 2024</small>Запознанството</figcaption></figure>
     <figure class="frame"><div class="photo"><img src="hero.jpg" alt="Първото пътешествие на любовта ни извън граница" loading="lazy" style="object-position:50% 62%" onerror="this.parentNode.classList.add('empty');this.remove()"><div class="ph">Снимка</div></div><figcaption><small>Тайланд · Март 2025</small>Първото пътешествие на любовта ни извън граница</figcaption></figure>
     <figure class="frame"><div class="photo"><img src="2.jpg" alt="Ривиерата в краката ни" loading="lazy" style="object-position:50% 60%" onerror="this.parentNode.classList.add('empty');this.remove()"><div class="ph">Снимка</div></div><figcaption><small>Ница · Май 2025</small>Ривиерата в краката ни</figcaption></figure>
-    <figure class="frame"><div class="photo"><img src="1.jpg" alt="Изкачваме върхове заедно" loading="lazy" style="object-position:50% 55%" onerror="this.parentNode.classList.add('empty');this.remove()"><div class="ph">Снимка</div></div><figcaption><small>Банско · Януари 2026</small>Изкачваме върхове заедно</figcaption></figure>
+    <figure class="frame"><div class="photo"><img src="1.jpg" alt="Заедно по пистата на живота" loading="lazy" style="object-position:50% 55%" onerror="this.parentNode.classList.add('empty');this.remove()"><div class="ph">Снимка</div></div><figcaption><small>Банско · Януари 2026</small>Заедно по пистата на живота</figcaption></figure>
     <figure class="frame special"><div class="photo"><img src="predlozhenie.jpg" alt="Предложението" loading="lazy" style="object-position:66% 40%" onerror="this.parentNode.classList.add('empty');this.remove()"><div class="ph">Снимка</div></div><figcaption><small>Ноември 2026</small><span class="foil">Предложението</span></figcaption></figure>
   </div>
 </div></section>
@@ -346,12 +361,10 @@ footer span{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:v
   <h2>Ресторант „Лебед“</h2>
   <p class="lead">ул. „Самоковско шосе“ 241, Панчарево, София</p>
   <div class="venue">
-    <div class="info"><h3>Програма</h3><p>Предстои. Започваме в 17:00 ч., а подробностите ще добавим тук.</p></div>
+    <div class="info"><h3>Програма</h3><p>Очаквайте я скоро. Започваме в 17:00 ч., а купонът ще продължи до късните часове, така че носете доброто си настроение!</p></div>
     <div class="info"><h3>Адрес</h3><p>На брега на Панчаревското езеро, около 20 минути с кола от центъра.</p><a href="https://www.google.com/maps/search/?api=1&amp;query=%D0%A0%D0%B5%D1%81%D1%82%D0%BE%D1%80%D0%B0%D0%BD%D1%82+%D0%9B%D0%B5%D0%B1%D0%B5%D0%B4+%D0%9F%D0%B0%D0%BD%D1%87%D0%B0%D1%80%D0%B5%D0%B2%D0%BE" target="_blank" rel="noopener">Google Maps</a></div>
-    <div class="info"><h3>Транспорт</h3><p>Има паркинг на място.</p></div>
-    <div class="info"><h3>Облекло</h3><p>Официално. Ритуалът е на тревата край езерото, затова удобни обувки и нещо леко за раменете вечерта.</p></div>
-    <div class="info"><h3>Ако времето не позволи</h3><p>Само при много силен дъжд ритуалът ще се проведе вътре в ресторанта. Адресът и часовете остават същите.</p></div>
-    <div class="info"><h3>Нощувки</h3><p>Ако идвате от друг град, отбележете го в поканата и ще ви изпратим препоръчани места наблизо.</p></div>
+    <div class="info"><h3>Транспорт и паркинг</h3><p>Ресторантът има собствен паркинг. Местата са безплатни и през цялата вечер са само за нашите гости. Още подробности за транспорта ще добавим скоро.</p></div>
+    <div class="info"><h3>Облекло</h3><p>Официално. Нямаме цветова гама, само ви молим да сте официални. Бъдете най-красивата версия на себе си и се развихрете! Единствено бялото оставяме за булката.</p></div>
   </div>
 </div></section>
 
@@ -367,19 +380,20 @@ footer span{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:v
   <span class="eyebrow">Въпроси</span>
   <h2>Може би се чудите</h2>
   <div class="faq">
-    <details><summary>Мога ли да доведа придружител?</summary><p>Ако в поканата ви има място за придружител, ще видите поле за него при потвърждението. Ако не виждате такова, поканата е само за посочените имена.</p></details>
-    <details><summary>Може ли да дойдем с децата?</summary><p>Празникът е замислен за възрастни. Поканени са само децата на най-близките ни роднини и те са изписани поименно в поканата. Благодарим ви за разбирането!</p></details>
-    <details><summary>Какво става, ако вали?</summary><p>При лек дъжд оставаме навън. Само ако вали като из ведро, ритуалът ще бъде вътре в ресторанта. Програмата остава същата.</p></details>
-    <details><summary>Имам алергия или специален режим.</summary><p>Отбележете го при потвърждението. Ще го предадем само на ресторанта, за да приготви подходящо ястие.</p></details>
-    <details><summary>Какво да подарим?</summary><p>Най-ценното за нас е да сте там. Ако все пак искате да ни зарадвате, плик е напълно достатъчен.</p></details>
+    <details><summary>Какво да подарим?</summary><p class="verse">Най-ценен дар е да сте с нас в този миг,<br>а ако ще дарявате, нека е в плик.<br>Без цветя, моля, те са грижа за нас,<br>донесете усмивки и танци със вас!</p></details>
+    <details><summary>Мога ли да доведа придружител?</summary><p>Ако поканата ви е за повече от един човек, при потвърждението ще изберете колко души идвате. Ако е за един, поканата е лично за вас.</p></details>
+    <details><summary>Може ли да дойдем с децата?</summary><p>Празникът е замислен за възрастни, и то с мисъл за вас. Искаме тази вечер да се отпуснете, да танцувате и да се насладите на всеки миг, без да се грижите за никого. Благодарим ви за разбирането!</p></details>
+    <details><summary>Имам алергия или не ям месо.</summary><p>Основното ястие е пилешко или свинско и всеки гост избира своето при потвърждението. Ако имате алергия или хранително ограничение, напишете го там и ще го уточним с ресторанта.</p></details>
     <details><summary>Към кого да се обърна в деня?</summary><p>Към кумовете. Телефонът им ще бъде тук малко преди сватбата.</p></details>
+    <details><summary>Как ще се приберем след сватбата?</summary><p>Тъй като планираме да продължим няколко часа след полунощ, препоръчваме таксиметров превоз или личен автомобил. Ако решим нещо допълнително, ще ви информираме.</p></details>
+    <details><summary>Какво става, ако вали?</summary><p>При лек дъжд оставаме навън. Само ако вали като из ведро, ритуалът ще бъде вътре в ресторанта. Програмата остава същата.</p></details>
   </div>
 </div></section>
 
 <footer><div class="wrap">
   <span class="swans" aria-hidden="true"><svg viewBox="0 0 120 62"><use href="#swans2"/></svg></span>
   <span class="mono">А<i>&amp;</i>Х</span>
-  <span>10.09.2027 · Лебед, Панчарево</span>
+  <span>Сватба · 10.09.2027 · Лебед, Панчарево</span>
 </div></footer>
 
 <script>
@@ -388,14 +402,14 @@ footer span{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:v
    API_URL: адресът /exec от Google Apps Script (виж gosti/AppsScript_Kod.gs).
             Докато е празен, сайтът работи с примерните покани отдолу и нищо не се записва.
    PHOTO_URL: линк към общия албум за снимки от сватбата. */
-const API_URL = "";
+const API_URL = "https://script.google.com/macros/s/AKfycbxjmSqfvPjp-EDcM-5a96d9fXFAYMOmQPxHINZKe7OMvTjp3kOrgW55G7BtDf65LRe/exec";
 const PHOTO_URL = "";
 
 /* ---------- Example invitations (only used while API_URL is empty) ---------- */
 const INVITES = {
-  K7P3:{greet:"Скъпи Иван и Мария", people:[{n:"Иван Петров"},{n:"Мария Петрова"}], plusOne:false},
-  L2M9:{greet:"Скъпи Георги", people:[{n:"Георги Димитров"}], plusOne:true},
-  R5S8:{greet:"Скъпо семейство Николови", people:[{n:"Стефан Николов"},{n:"Елена Николова"},{n:"Боби Николов",kid:7},{n:"Мила Николова",kid:4}], plusOne:false}
+  K7P3:{greet:"Скъпи Иван и Мария", seats:2, people:["Иван Петров","Мария Петрова"]},
+  L2M9:{greet:"Скъпи Георги", seats:1},
+  R5S8:{greet:"Скъпо семейство Николови", seats:4, note:"Погрижили сме се за нощувката ви. Подробностите ще ви изпратим лично."}
 };
 let INV = null; // the one invitation this visitor opened
 
@@ -412,7 +426,7 @@ async function findCode(name){
 }
 async function saveAnswer(){
   if(!API_URL) return true;
-  const data={att:S.att,plus:S.plus,diet:S.diet,dietOther:S.dietOther,stay:S.stay,phone:S.phone,note:S.note,song:S.song};
+  const data={coming:S.coming,count:S.coming?S.count:0,guests:S.coming?S.guests:[]};
   const r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"save",code:S.code,data})});
   return (await r.json()).ok;
 }
@@ -427,27 +441,42 @@ function norm(s){
 }
 function findByName(full){
   const k=norm(full); if(k.length<5) return null;
-  for(const code in INVITES){ if(INVITES[code].people.some(p=>norm(p.n)===k)) return code; }
+  const demo={"ivanpetrov":"K7P3","georgidimitrov":"L2M9","stefannikolov":"R5S8"};
+  for(const n in demo){ if(norm(n)===k) return demo[n]; }
   return null;
 }
 
 /* ---------- State ---------- */
+const MENUS=["Пилешко","Свинско"];
+const DRINKS=[["водка","Водка"],["уиски","Уиски"],["джин","Джин"],["бяло вино","Бяло вино"],["розе","Розе"],["ракия","33-годишна Батошевска сливова ракия"],["без алкохол","Без алкохол"]];
 let S = fresh();
-function fresh(){return {step:0, code:null, att:{}, plus:{on:false,name:""}, diet:[], dietOther:"", stay:null, bus:null, phone:"", note:"", song:""};}
+function fresh(){return {step:0, code:null, coming:null, count:1, guests:[]};}
+function guest(){return {name:"",menu:"",drinks:[],allergy:"",games:""};}
+function fitGuests(){ const pp=(INV&&INV.people)||[]; while(S.guests.length<S.count){ const g=guest(); g.name=pp[S.guests.length]||""; S.guests.push(g); } S.guests.length=S.count; }
 const pane=document.getElementById("pane");
 const bars=[...document.querySelectorAll(".progress i")];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const drinkLabel=v=>(DRINKS.find(d=>d[0]===v)||[v,v])[1];
 
 function openInvite(inv){
-  INV=inv; S=fresh(); S.code=inv.code; S.step=1;
-  inv.people.forEach((p,i)=>S.att[i]=null);
-  if(inv.saved){ Object.assign(S,inv.saved); S.code=inv.code; S.step=4; }
+  INV=inv; S=fresh(); S.code=inv.code; S.step=1; S.count=inv.seats||1;
+  const sv=inv.saved;
+  if(sv){
+    S.coming=!!sv.coming; S.step=4;
+    if(sv.coming){
+      S.count=Math.max(1,Math.min(sv.count||1,inv.seats||1));
+      S.guests=(sv.guests||[]).slice(0,S.count).map(g=>Object.assign(guest(),g,{drinks:[...(g.drinks||[])]}));
+    }
+  }
+  fitGuests();
   document.getElementById("inv-to").textContent=inv.greet+",";
+  const n=document.getElementById("inv-note"); n.textContent=inv.note||""; n.hidden=!inv.note;
   render();
 }
 function closeInvite(){
   INV=null; S=fresh();
-  document.getElementById("inv-to").textContent="Скъпи приятели,";
+  document.getElementById("inv-to").textContent="Скъпи близки и приятели,";
+  const n=document.getElementById("inv-note"); n.textContent=""; n.hidden=true;
   render();
 }
 async function setCode(code){ const inv=await getInvite(code); if(inv) openInvite(inv); return !!inv; }
@@ -467,53 +496,54 @@ function render(){
       <div class="row"><button class="btn" id="go" type="button">Намери поканата</button></div>
     </div>`;
   } else if(S.step===1){
-    const any=Object.values(S.att).some(v=>v===null);
+    const many=(inv.seats||1)>1;
     h=`<div class="pane">
-      <h3>${esc(inv.greet)}, ще дойдете ли?</h3>
-      <p class="sub">Отбележете за всеки поотделно.</p>
-      ${inv.people.map((p,i)=>`<div class="person"><div class="nm">${esc(p.n)}${p.kid?`<small>дете, ${p.kid} г.</small>`:""}</div>
-        <div class="seg" role="group" aria-label="${esc(p.n)}"><button type="button" class="y" data-att="${i}" data-v="1" aria-pressed="${S.att[i]===true}">Идвам</button><button type="button" class="n" data-att="${i}" data-v="0" aria-pressed="${S.att[i]===false}">Не мога</button></div></div>`).join("")}
-      ${inv.plusOne?`<div class="plus"><div class="person" style="border:0;padding:0;background:none"><div class="nm">Придружител<small>поканата ви е с +1</small></div>
-        <div class="seg"><button type="button" class="y" id="p-on" aria-pressed="${S.plus.on}">Ще доведа</button><button type="button" class="n" id="p-off" aria-pressed="${!S.plus.on}">Сам/а</button></div></div>
-        ${S.plus.on?`<label class="f" for="pname">Име на придружителя (може и по-късно)<input type="text" id="pname" value="${esc(S.plus.name)}" placeholder="по желание"></label>`:""}</div>`:""}
-      <div class="row"><button class="btn" id="next1" type="button" ${any?"disabled":""}>Напред</button><button class="btn ghost" id="back" type="button">Друга покана</button></div>
+      <h3>${esc(inv.greet)}, ще бъдете ли с нас?</h3>
+      <p class="sub">Сватбеното ни тържество е на 10 септември 2027, от 17:00 ч. край езерото.</p>
+      <div class="choice" role="group" aria-label="Отговор">
+        <button type="button" class="y" data-coming="1" aria-pressed="${S.coming===true}">${many?"Идваме":"Идвам"}</button>
+        <button type="button" class="n" data-coming="0" aria-pressed="${S.coming===false}">${many?"Няма да успеем":"Няма да успея"}</button>
+      </div>
+      ${S.coming&&many?`<div class="q"><span>Колко души ще дойдете?</span>
+        <div class="count"><button type="button" id="minus" aria-label="По-малко" ${S.count<=1?"disabled":""}>−</button><output id="cnt">${S.count}</output><button type="button" id="plus" aria-label="Повече" ${S.count>=inv.seats?"disabled":""}>+</button><small>поканата е за ${inv.seats}</small></div></div>`:""}
+      <div class="row"><button class="btn" id="next1" type="button" ${S.coming===null?"disabled":""}>Напред</button><button class="btn ghost" id="back" type="button">Друга покана</button></div>
     </div>`;
   } else if(S.step===2){
-    const D=["Без глутен","Без лактоза","Ядки","Морски дарове","Вегетарианско","Веганско"];
+    const one=S.count===1;
     h=`<div class="pane">
-      <h3>Няколко подробности</h3>
-      <p class="sub">Алергиите ще предадем само на ресторанта.</p>
-      <div class="q"><span>Алергии или специален режим</span><div class="chips">${D.map(d=>`<button type="button" class="chip" data-diet="${d}" aria-pressed="${S.diet.includes(d)}">${d}</button>`).join("")}</div>
-        <input type="text" id="dother" placeholder="Друго (напишете)" value="${esc(S.dietOther)}" aria-label="Друга алергия"></div>
-      <div class="q"><span>Нужна ли ви е нощувка наблизо?</span><div class="chips"><button type="button" class="chip" data-stay="1" aria-pressed="${S.stay===true}">Да, препоръчайте ни</button><button type="button" class="chip" data-stay="0" aria-pressed="${S.stay===false}">Не</button></div></div>
-      <label class="f" for="song">Песен, на която ще танцувате със сигурност<input type="text" id="song" value="${esc(S.song)}" placeholder="по желание"></label>
-      <div class="row"><button class="btn" id="next2" type="button">Напред</button><button class="btn ghost" id="prev" type="button">Назад</button></div>
+      <h3>${one?"Няколко въпроса":"Всеки отговаря за себе си"}</h3>
+      <p class="sub">${one?"Основното ястие е пилешко или свинско. Изборът ви ще предадем на ресторанта.":"Попълнете за всеки гост поотделно. Основното ястие е пилешко или свинско."}</p>
+      ${S.guests.map((g,i)=>`<div class="guest" data-gi="${i}">
+        ${one?"":`<div class="gh">Гост ${i+1}</div>`}
+        <label class="f">Име и фамилия<input type="text" data-k="name" value="${esc(g.name)}" placeholder="за табелката на масата"></label>
+        <div class="q"><span>Основно ястие</span><div class="chips">${MENUS.map(m=>`<button type="button" class="chip" data-menu="${m}" aria-pressed="${g.menu===m}">${m}</button>`).join("")}</div></div>
+        <div class="q"><span>Какво ще пиете? (може повече от едно)</span><div class="chips">${DRINKS.map(([v,l])=>`<button type="button" class="chip" data-drink="${v}" aria-pressed="${g.drinks.includes(v)}">${l}</button>`).join("")}</div></div>
+        <label class="f">Алергии или хранителни ограничения (по желание)<input type="text" data-k="allergy" value="${esc(g.allergy)}" placeholder="напр. ядки"></label>
+        <div class="q"><span>Готови ли сте за игрите на младоженците?</span><div class="chips"><button type="button" class="chip" data-games="да" aria-pressed="${g.games==="да"}">Да, включвам се!</button><button type="button" class="chip" data-games="не" aria-pressed="${g.games==="не"}">Ще гледам отстрани</button></div></div>
+      </div>`).join("")}
+      <p class="err" id="err2" hidden></p>
+      <div class="row"><button class="btn" id="send" type="button">Изпрати отговора</button><button class="btn ghost" id="prev" type="button">Назад</button></div>
     </div>`;
   } else if(S.step===3){
-    const coming=inv.people.filter((p,i)=>S.att[i]);
-    const nobody=coming.length===0;
     h=`<div class="pane">
-      <h3>${nobody?"Жалко, че няма да сте с нас":"Последна стъпка"}</h3>
-      ${nobody?`<p class="sub">Благодарим, че ни казахте навреме. Ако плановете ви се променят, можете да отговорите отново до 9 август.</p>`:""}
-      <label class="f" for="phone">Телефон за връзка<input type="tel" id="phone" value="${esc(S.phone)}" placeholder="08X XXX XXXX"></label>
-      <label class="f" for="note">Послание към нас<textarea id="note" placeholder="по желание">${esc(S.note)}</textarea></label>
+      <h3>Жалко, че няма да сте с нас</h3>
+      <p class="sub">Благодарим, че ни казахте навреме. Ако плановете ви се променят, можете да отговорите отново до 9 юли.</p>
       <div class="row"><button class="btn" id="send" type="button">Изпрати отговора</button><button class="btn ghost" id="prev" type="button">Назад</button></div>
     </div>`;
   } else {
-    const coming=inv.people.filter((p,i)=>S.att[i]).map(p=>p.n);
-    if(S.plus.on) coming.push(S.plus.name?S.plus.name+" (придружител)":"Гост на "+inv.people[0].n);
-    const nobody=coming.length===0;
+    const nobody=!S.coming;
     const cal="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Сватба на Ани и Христо")+"&dates=20270910T140000Z/20270911T000000Z&location="+encodeURIComponent("Ресторант Лебед, Самоковско шосе 241, Панчарево");
+    const rows=nobody?`<div><dt>Отговор</dt><dd style="margin:0">няма да дойдете</dd></div>`:
+      S.guests.map((g,i)=>`<div><dt>${esc(g.name||"Гост "+(i+1))}</dt><dd style="margin:0">${esc([g.menu, g.drinks.map(drinkLabel).join(", "), g.allergy?"алергия: "+g.allergy:"", g.games==="да"?"в игрите":""].filter(Boolean).join(" · "))}</dd></div>`).join("")
+;
     h=`<div class="pane thanks">
       <span class="swans" aria-hidden="true"><svg viewBox="0 0 120 62"><use href="#swans2"/></svg></span>
-      <span class="hand">${nobody?"Ще ни липсвате":"До скоро край езерото!"}</span>
-      <p class="sub">${nobody?"Отговорът ви е получен.":"Получихме отговора ви. Ще ви пишем за подробностите през лятото."}</p>
-      <dl class="summary" style="text-align:left;width:100%;margin:0">
-        <div><dt>Идват</dt><dd style="margin:0">${coming.length?esc(coming.join(", ")):"никой"}</dd></div>
-        ${!nobody?`<div><dt>Режим</dt><dd style="margin:0">${esc([...S.diet,S.dietOther].filter(Boolean).join(", ")||"без особености")}</dd></div>
-        <div><dt>Нощувка</dt><dd style="margin:0">${S.stay===true?"да":S.stay===false?"не":"не е отбелязано"}</dd></div>`:""}
-      </dl>
-      <div class="row" style="justify-content:center">${!nobody?`<a class="btn" style="text-decoration:none" href="${cal}" target="_blank" rel="noopener">Добави в календара</a>`:""}<button class="btn ghost" id="edit" type="button">Промени отговора</button></div>
+      <span class="hand">${nobody?"Ще ни липсвате":"Нямаме търпение да споделим сватбата си с вас!"}</span>
+      <p class="sub">${nobody?"Отговорът ви е получен.":"Получихме отговора ви. Следете сайта за допълнителна информация, както и за цялата програма на сватбата."}</p>
+      ${inv.closed?"":`<p class="sub" style="font-size:.9rem">Не забравяйте: до 9 юли 2027 г. можете да промените отговора си от същия линк.</p>`}
+      <dl class="summary" style="text-align:left;width:100%;margin:0">${rows}</dl>
+      <div class="row" style="justify-content:center">${!nobody?`<a class="btn" style="text-decoration:none" href="${cal}" target="_blank" rel="noopener">Добави в календара</a>`:""}${inv.closed?"":`<button class="btn ghost" id="edit" type="button">Промени отговора</button>`}</div>
+      ${inv.closed?`<p class="sub" style="font-size:.85rem">Срокът за промени изтече. Ако нещо се е променило, пишете ни.</p>`:""}
     </div>`;
   }
   pane.innerHTML=h;
@@ -538,25 +568,34 @@ function wire(){
     $("go").onclick=go;
     ["code","nm"].forEach(id=>$(id).addEventListener("keydown",e=>{if(e.key==="Enter")go();}));
   }
-  pane.querySelectorAll("[data-att]").forEach(b=>b.onclick=()=>{S.att[b.dataset.att]=b.dataset.v==="1";render();});
-  if($("p-on")){$("p-on").onclick=()=>{S.plus.on=true;render();};$("p-off").onclick=()=>{S.plus.on=false;render();};}
-  if($("pname")) $("pname").oninput=e=>S.plus.name=e.target.value;
+  pane.querySelectorAll("[data-coming]").forEach(b=>b.onclick=()=>{S.coming=b.dataset.coming==="1";render();});
+  if($("minus")) $("minus").onclick=()=>{S.count=Math.max(1,S.count-1);fitGuests();render();};
+  if($("plus")) $("plus").onclick=()=>{S.count=Math.min(INV.seats||1,S.count+1);fitGuests();render();};
   if($("back")) $("back").onclick=closeInvite;
-  if($("next1")) $("next1").onclick=()=>{const none=!Object.values(S.att).some(Boolean)&&!S.plus.on;S.step=none?3:2;render();};
-  pane.querySelectorAll("[data-diet]").forEach(b=>b.onclick=()=>{const d=b.dataset.diet;S.diet=S.diet.includes(d)?S.diet.filter(x=>x!==d):[...S.diet,d];b.setAttribute("aria-pressed",S.diet.includes(d));});
-  pane.querySelectorAll("[data-stay]").forEach(b=>b.onclick=()=>{S.stay=b.dataset.stay==="1";render();});
-  pane.querySelectorAll("[data-bus]").forEach(b=>b.onclick=()=>{S.bus=b.dataset.bus==="1";render();});
-  if($("dother")) $("dother").oninput=e=>S.dietOther=e.target.value;
-  if($("song")) $("song").oninput=e=>S.song=e.target.value;
-  if($("phone")) $("phone").oninput=e=>S.phone=e.target.value;
-  if($("note")) $("note").oninput=e=>S.note=e.target.value;
-  if($("next2")) $("next2").onclick=()=>{S.step=3;render();};
-  if($("prev")) $("prev").onclick=()=>{const none=!Object.values(S.att).some(Boolean)&&!S.plus.on;S.step=(S.step===3&&none)?1:S.step-1;render();};
+  if($("next1")) $("next1").onclick=()=>{fitGuests();S.step=S.coming?2:3;render();};
+  pane.querySelectorAll(".guest").forEach(box=>{
+    const g=S.guests[+box.dataset.gi];
+    box.addEventListener("click",()=>{if($("err2"))$("err2").hidden=true;}); box.addEventListener("input",()=>{if($("err2"))$("err2").hidden=true;});
+    box.querySelectorAll("[data-k]").forEach(inp=>inp.oninput=e=>g[inp.dataset.k]=e.target.value);
+    box.querySelectorAll("[data-games]").forEach(b=>b.onclick=()=>{g.games=b.dataset.games;box.querySelectorAll("[data-games]").forEach(x=>x.setAttribute("aria-pressed",x===b));});
+    box.querySelectorAll("[data-menu]").forEach(b=>b.onclick=()=>{g.menu=b.dataset.menu;box.querySelectorAll("[data-menu]").forEach(x=>x.setAttribute("aria-pressed",x===b));});
+    box.querySelectorAll("[data-drink]").forEach(b=>b.onclick=()=>{
+      const v=b.dataset.drink;
+      if(v==="без алкохол") g.drinks=g.drinks.includes(v)?[]:[v];
+      else g.drinks=g.drinks.includes(v)?g.drinks.filter(x=>x!==v):[...g.drinks.filter(x=>x!=="без алкохол"),v];
+      box.querySelectorAll("[data-drink]").forEach(x=>x.setAttribute("aria-pressed",g.drinks.includes(x.dataset.drink)));
+    });
+  });
+  if($("prev")) $("prev").onclick=()=>{S.step=1;render();};
   if($("send")) $("send").onclick=async()=>{
+    if(S.coming){
+      const bad=S.guests.findIndex(g=>!g.name.trim()||!g.menu);
+      if(bad>=0){ const e=$("err2"); e.hidden=false; e.textContent=S.count===1?"Напишете име и изберете основно ястие.":"Напишете име и изберете основно ястие за гост "+(bad+1)+"."; return; }
+    }
     const b=$("send"); b.disabled=true; b.textContent="Изпращаме…";
     let ok=false; try{ ok=await saveAnswer(); }catch(_){}
     if(!ok){ b.disabled=false; b.textContent="Изпрати отговора"; const e=document.createElement("p"); e.className="err"; e.textContent="Отговорът не беше изпратен. Проверете връзката и опитайте пак."; b.parentNode.after(e); return; }
-    S.step=4;render();const any=Object.values(S.att).some(Boolean)||S.plus.on;if(any)burst();
+    S.step=4;render();if(S.coming)burst();
   };
   if($("edit")) $("edit").onclick=()=>{S.step=1;render();};
 }
@@ -568,8 +607,13 @@ function fromHash(){const h=(location.hash||"").slice(1); if(document.getElement
 window.addEventListener("hashchange",fromHash);
 render(); fromHash();
 
-/* ---------- Photo album link ---------- */
-(function(){const a=document.getElementById("photo-link"); if(PHOTO_URL){a.href=PHOTO_URL;a.removeAttribute("aria-disabled");a.textContent="Качете снимки";} })();
+/* ---------- Photo album link (from the sheet „Настройки“ when connected) ---------- */
+function setPhoto(url){const a=document.getElementById("photo-link"); if(url&&/^https:\/\//.test(url)){a.href=url;a.target="_blank";a.rel="noopener";a.removeAttribute("aria-disabled");a.textContent="Качете снимки";}}
+setPhoto(PHOTO_URL);
+if(API_URL){
+  const d=document.querySelector(".demo"); if(d) d.remove();
+  fetch(API_URL+"?action=config").then(r=>r.json()).then(j=>{ if(j&&j.ok) setPhoto(j.photoUrl); }).catch(()=>{});
+}
 
 /* ---------- Program timeline ---------- */
 document.querySelectorAll(".step").forEach(s=>{
@@ -602,4 +646,3 @@ function burst(){
 }
 })();
 </script>
-</html>
